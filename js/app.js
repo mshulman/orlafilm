@@ -677,6 +677,57 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================================
+  // Learn More Modal Open/Close Controls
+  // =========================================================================
+  const learnMoreModal = document.getElementById('learn-more-modal');
+  const learnMoreOpenBtn = document.getElementById('learn-more-open-btn');
+  const learnMoreCloseBtn = document.getElementById('learn-more-modal-close');
+  const learnMoreBackdrop = document.getElementById('learn-more-modal-backdrop');
+
+  function openLearnMoreModal() {
+    if (learnMoreModal) {
+      learnMoreModal.classList.add('is-open');
+      learnMoreModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      const nameInput = document.getElementById('contact-name');
+      if (nameInput) setTimeout(() => nameInput.focus(), 150);
+    }
+  }
+
+  function closeLearnMoreModal() {
+    if (learnMoreModal) {
+      learnMoreModal.classList.remove('is-open');
+      learnMoreModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (learnMoreOpenBtn) learnMoreOpenBtn.focus();
+    }
+  }
+
+  if (learnMoreOpenBtn) {
+    learnMoreOpenBtn.addEventListener('click', openLearnMoreModal);
+  }
+  if (learnMoreCloseBtn) {
+    learnMoreCloseBtn.addEventListener('click', closeLearnMoreModal);
+  }
+  if (learnMoreBackdrop) {
+    learnMoreBackdrop.addEventListener('click', closeLearnMoreModal);
+  }
+
+  // Allow nav-link for LEARN MORE to open the modal or scroll
+  document.querySelectorAll('a[href="#contact"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      // Smooth scroll then open modal
+      setTimeout(openLearnMoreModal, 400);
+    });
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && learnMoreModal && learnMoreModal.classList.contains('is-open')) {
+      closeLearnMoreModal();
+    }
+  });
+
+  // =========================================================================
   // 6. Contact Form Submissions Handlers
   // =========================================================================
   const contactForm = document.getElementById('contact-form');

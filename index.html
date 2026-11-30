@@ -34,7 +34,7 @@
   <link rel="preload" as="image" href="images/hero_final.jpeg" fetchpriority="high">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/index.css?v=50">
+  <link rel="stylesheet" href="css/index.css?v=54">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0G6Q78W4M6"></script>
@@ -1024,50 +1024,63 @@
   </section>
 
 
-  <!-- Learn More / Stay In Touch Section -->
-  <section class="section contact learn-more-section" id="contact">
-    <div class="container">
-      <div class="contact-card-wrapper">
-        <div class="contact-header text-center">
-          <span class="section-tag">STAY IN TOUCH</span>
-          <h2 class="section-title">LEARN MORE</h2>
-          <p class="contact-subtitle">Join our inner circle for production updates, festival announcements, and exclusive previews.</p>
-        </div>
-
-        <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" id="contact-form">
-          <!-- Web3Forms Access Key -->
-          <input type="hidden" name="access_key" value="f28a18e0-9499-4413-b645-3977f7a48b8e">
-          <!-- Form Customisation -->
-          <input type="hidden" name="from_name" value="ORLA Website - Learn More">
-          <input type="hidden" name="subject" value="New Learn More Signup - ORLA Film">
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="contact-name">Name</label>
-              <input type="text" id="contact-name" name="name" required placeholder="Your name" autocomplete="name">
-            </div>
-            <div class="form-group">
-              <label for="contact-email">Email Address</label>
-              <input type="email" id="contact-email" name="email" required placeholder="your.email@example.com" autocomplete="email">
-            </div>
-          </div>
-
-          <!-- Invisible Honeypot Spam Protection -->
-          <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-
-          <!-- Web3Forms Free hCaptcha Widget -->
-          <div class="captcha-wrapper text-center">
-            <div id="hcaptcha-container" class="h-captcha" data-theme="dark"></div>
-          </div>
-
-          <div class="text-center form-submit-wrapper">
-            <button type="submit" class="btn btn-primary" id="submit-btn">STAY CONNECTED</button>
-            <p class="form-success-msg" id="form-success" aria-live="polite">Thank you! You have been added to our updates list.</p>
-          </div>
-        </form>
-      </div>
+  <!-- Learn More Call To Action -->
+  <section class="section learn-more-section" id="contact">
+    <div class="container text-center">
+      <button type="button" class="btn btn-primary learn-more-pill-btn" id="learn-more-open-btn" aria-haspopup="dialog" aria-controls="learn-more-modal">
+        <span>LEARN MORE</span>
+        <span class="btn-icon">&#8594;</span>
+      </button>
     </div>
   </section>
+
+  <!-- Learn More Modal Popup -->
+  <div id="learn-more-modal" class="learn-more-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="learn-more-modal-title">
+    <div class="learn-more-modal-backdrop" id="learn-more-modal-backdrop"></div>
+    <div class="learn-more-modal-card">
+      <button type="button" class="learn-more-modal-close" id="learn-more-modal-close" aria-label="Close form">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="learn-more-modal-header text-center">
+        <span class="section-tag">STAY IN TOUCH</span>
+        <h3 class="learn-more-modal-title" id="learn-more-modal-title">LEARN MORE</h3>
+        <p class="learn-more-modal-desc">Leave your details below to receive updates on ORLA.</p>
+      </div>
+
+      <form class="contact-form learn-more-form" action="https://api.web3forms.com/submit" method="POST" id="contact-form">
+        <!-- Web3Forms Access Key -->
+        <input type="hidden" name="access_key" value="f28a18e0-9499-4413-b645-3977f7a48b8e">
+        <!-- Form Customisation -->
+        <input type="hidden" name="from_name" value="ORLA Website - Learn More">
+        <input type="hidden" name="subject" value="New Learn More Signup - ORLA Film">
+
+        <div class="form-group">
+          <label for="contact-name">Name</label>
+          <input type="text" id="contact-name" name="name" required placeholder="Your name" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="contact-email">Email Address</label>
+          <input type="email" id="contact-email" name="email" required placeholder="your.email@example.com" autocomplete="email">
+        </div>
+
+        <!-- Invisible Honeypot Spam Protection -->
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+        <!-- Web3Forms Free hCaptcha Widget -->
+        <div class="captcha-wrapper text-center">
+          <div id="hcaptcha-container" class="h-captcha" data-theme="dark"></div>
+        </div>
+
+        <div class="text-center form-submit-wrapper">
+          <button type="submit" class="btn btn-primary btn-block" id="submit-btn">STAY CONNECTED</button>
+          <p class="form-success-msg" id="form-success" aria-live="polite">Thank you! You have been added to our updates list.</p>
+        </div>
+      </form>
+    </div>
+  </div>
 
 
 
@@ -1127,14 +1140,14 @@
         <p>Email: <a href="mailto:info@wellproducedfilms.com">info@wellproducedfilms.com</a></p>
         <p class="copyright-text">Copyright &copy; 2026 Well Produced Films, LLC – All Rights Reserved.</p>
         <!-- NOTE FOR FUTURE AGENTS: Because this page is static, ALWAYS update the last-updated timestamp below to the current UTC datetime when saving changes to index.html -->
-        <p class="last-updated-text">Last updated: 2026-11-30 17:07:44 UTC</p>
+        <p class="last-updated-text">Last updated: 2026-11-30 17:26:52 UTC</p>
       </div>
     </div>
   </footer>
 
   <!-- Javascript Application -->
   <script src="https://web3forms.com/client/script.js" async defer></script>
-  <script src="js/app.js?v=35"></script>
+  <script src="js/app.js?v=37"></script>
 </body>
 
 </html>
