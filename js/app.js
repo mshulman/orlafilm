@@ -146,50 +146,89 @@ document.addEventListener('DOMContentLoaded', () => {
       .trim();
   };
 
-  if (gateOverlay && gateForm && gatePassword) {
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.has('login') || urlParams.has('lock') || urlParams.has('logout') || urlParams.has('relock')) {
-      localStorage.removeItem('orla_gate_auth');
-      localStorage.removeItem('orla_user_phrase');
-      sessionStorage.removeItem('orla_gate_auth');
-      sessionStorage.removeItem('orla_user_phrase');
-      // Clean query param from URL bar without reloading
-      urlParams.delete('login');
-      urlParams.delete('lock');
-      urlParams.delete('logout');
-      urlParams.delete('relock');
-      const cleanUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '') + window.location.hash;
-      window.history.replaceState({}, '', cleanUrl);
+  const protectedMaterials = document.getElementById('protected-materials');
+  const gateUnlockedBanner = document.getElementById('gate-unlocked-banner');
+
+  function revealProtectedSections(canonicalToken, shouldScroll) {
+    if (protectedMaterials) {
+      protectedMaterials.classList.add('is-unlocked');
+      protectedMaterials.setAttribute('aria-hidden', 'false');
     }
 
-    // Check localStorage (with fallback to sessionStorage for backwards compatibility)
-    const isAuth = localStorage.getItem('orla_gate_auth') === 'true' || sessionStorage.getItem('orla_gate_auth') === 'true';
-    if (!isAuth) {
-      document.body.style.overflow = 'hidden';
-      setTimeout(() => gatePassword.focus(), 100);
-    } else {
-      gateOverlay.classList.add('unlocked');
-      document.body.style.overflow = '';
-      const savedUserPhrase = localStorage.getItem('orla_user_phrase') || sessionStorage.getItem('orla_user_phrase');
-      if (savedUserPhrase && typeof gtag === 'function') {
-        gtag('set', 'user_properties', { 
-          user_id: savedUserPhrase,
-          invite_token: savedUserPhrase
-        });
-        gtag('config', 'G-0G6Q78W4M6', { 
-          user_id: savedUserPhrase,
-          invite_token: savedUserPhrase
-        });
-        gtag('event', 'page_view', {
-          user_id: savedUserPhrase,
-          invite_token: savedUserPhrase,
-          page_title: document.title,
-          page_location: window.location.href,
-          page_path: window.location.pathname
-        });
-      }
+    // Reveal protected nav links in header & footer
+    document.querySelectorAll('.nav-link-protected, .footer-link-protected').forEach(el => {
+      el.style.display = '';
+    });
+
+    // Update invite gate card UI
+    if (gateForm) {
+      gateForm.style.display = 'none';
+    }
+    if (gateUnlockedBanner) {
+      gateUnlockedBanner.style.display = 'flex';
     }
 
+    // If requested, smooth scroll to the newly revealed World of Orla section
+    if (shouldScroll) {
+      setTimeout(() => {
+        const worldSection = document.getElementById('world');
+        if (worldSection) {
+          worldSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 350);
+    }
+  }
+
+  // Handle URL lock/relock parameter for testing
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.has('login') || urlParams.has('lock') || urlParams.has('logout') || urlParams.has('relock')) {
+    localStorage.removeItem('orla_gate_auth');
+    localStorage.removeItem('orla_user_phrase');
+    sessionStorage.removeItem('orla_gate_auth');
+    sessionStorage.removeItem('orla_user_phrase');
+    urlParams.delete('login');
+    urlParams.delete('lock');
+    urlParams.delete('logout');
+    urlParams.delete('relock');
+    const cleanUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '') + window.location.hash;
+    window.history.replaceState({}, '', cleanUrl);
+  }
+
+  // Check persisted unlock state
+  const isAuth = localStorage.getItem('orla_gate_auth') === 'true' || sessionStorage.getItem('orla_gate_auth') === 'true';
+  const savedUserPhrase = localStorage.getItem('orla_user_phrase') || sessionStorage.getItem('orla_user_phrase');
+
+  if (isAuth) {
+    revealProtectedSections(savedUserPhrase, false);
+    if (savedUserPhrase && typeof gtag === 'function') {
+      gtag('set', 'user_properties', { 
+        user_id: savedUserPhrase,
+        invite_token: savedUserPhrase
+      });
+      gtag('config', 'G-0G6Q78W4M6', { 
+        user_id: savedUserPhrase,
+        invite_token: savedUserPhrase
+      });
+      gtag('event', 'page_view', {
+        user_id: savedUserPhrase,
+        invite_token: savedUserPhrase,
+        page_title: document.title,
+        page_location: window.location.href,
+        page_path: window.location.pathname
+      });
+    }
+  } else {
+    // Send public page view for non-gated visitors
+    if (typeof gtag === 'function') {
+      gtag('event', 'page_view', {
+        page_title: document.title,
+        page_location: window.location.href,
+        page_path: window.location.pathname
+      });
+    }
+  }
+
+  if (gateForm && gatePassword) {
     gateForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const entered = (gatePassword.value || '').trim();
@@ -222,12 +261,11 @@ document.addEventListener('DOMContentLoaded', () => {
             page_path: window.location.pathname
           });
         }
-        gateOverlay.classList.add('unlocked');
-        document.body.style.overflow = '';
         if (gateError) gateError.textContent = '';
         gatePassword.classList.remove('input-error');
+        revealProtectedSections(canonicalToken, true);
       } else {
-        if (gateError) gateError.textContent = 'Incorrect phrase. Please try again.';
+        if (gateError) gateError.textContent = 'Incorrect invite code. Please check and try again.';
         gatePassword.classList.remove('input-error');
         void gatePassword.offsetWidth;
         gatePassword.classList.add('input-error');
@@ -644,6 +682,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const contactForm = document.getElementById('contact-form');
   const formSuccess = document.getElementById('form-success');
   const submitBtn = document.getElementById('submit-btn');
+  const hcaptchaContainer = document.getElementById('hcaptcha-container');
+
+  if (hcaptchaContainer) {
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    if (isLocal) {
+      // Official hCaptcha development test key that always passes on localhost
+      hcaptchaContainer.setAttribute('data-sitekey', '10000000-ffff-ffff-ffff-000000000001');
+    } else {
+      // Managed production Web3Forms key
+      hcaptchaContainer.setAttribute('data-captcha', 'true');
+    }
+  }
 
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {

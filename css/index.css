@@ -3322,3 +3322,183 @@ button.btn-primary:hover,
   }
 }
 
+
+
+/* =========================================================================
+   Gated Protected Materials Expando Container
+   ========================================================================= */
+.protected-materials-container {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+}
+
+.protected-materials-container.is-unlocked {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.protected-materials-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* =========================================================================
+   Invite Gate Section (In-Page Access Gate)
+   ========================================================================= */
+.invite-gate-section {
+  padding: 80px 0;
+  background: linear-gradient(180deg, var(--bg-primary) 0%, #141210 50%, var(--bg-primary) 100%);
+  position: relative;
+  border-top: 1px solid rgba(204, 160, 124, 0.12);
+  border-bottom: 1px solid rgba(204, 160, 124, 0.12);
+}
+
+.invite-gate-card {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 48px 40px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(204, 160, 124, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.invite-gate-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--text-accent) 50%, transparent 100%);
+}
+
+.invite-gate-title {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+  color: var(--text-primary);
+  margin: 10px 0 14px 0;
+  text-transform: uppercase;
+}
+
+.invite-gate-desc {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+}
+
+.invite-gate-form {
+  width: 100%;
+}
+
+.invite-gate-input-row {
+  display: flex;
+  gap: 12px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.invite-gate-input-wrapper {
+  flex: 1;
+}
+
+.invite-gate-input-row .gate-input {
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--bg-accent);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  letter-spacing: 1.5px;
+  text-align: center;
+  text-transform: uppercase;
+  outline: none;
+  transition: var(--transition-fast);
+  box-sizing: border-box;
+}
+
+.invite-gate-input-row .gate-input:focus {
+  border-color: var(--text-accent);
+  box-shadow: 0 0 14px rgba(204, 160, 124, 0.3);
+}
+
+.invite-gate-input-row .gate-input.input-error {
+  border-color: #e06c75 !important;
+  animation: shake 0.4s ease;
+}
+
+.invite-gate-btn {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+}
+
+.gate-unlocked-banner {
+  margin-top: 24px;
+  padding: 16px 20px;
+  background: rgba(46, 204, 113, 0.1);
+  border: 1px solid rgba(46, 204, 113, 0.3);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #2ecc71;
+  font-size: 0.95rem;
+  animation: fadeIn 0.4s ease;
+}
+
+.unlocked-icon {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* =========================================================================
+   Learn More / Cloudflare Turnstile Form Enhancements
+   ========================================================================= */
+.learn-more-section {
+  display: block !important;
+  padding: 90px 0;
+  background: var(--bg-primary);
+  border-top: 1px solid rgba(204, 160, 124, 0.08);
+}
+
+.captcha-wrapper {
+  margin: 20px auto 24px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.form-submit-wrapper {
+  margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+  .invite-gate-card {
+    padding: 36px 20px;
+  }
+
+  .invite-gate-input-row {
+    flex-direction: column;
+  }
+
+  .invite-gate-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
