@@ -285,6 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. Header Scroll Spy & Active States
   // =========================================================================
   const header = document.getElementById('site-header');
+  const hero = document.querySelector('.hero');
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('section');
 
@@ -293,6 +294,15 @@ document.addEventListener('DOMContentLoaded', () => {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
+    }
+
+    if (hero) {
+      const heroBottom = hero.getBoundingClientRect().bottom;
+      if (heroBottom <= header.offsetHeight) {
+        header.classList.add('past-hero');
+      } else {
+        header.classList.remove('past-hero');
+      }
     }
 
     // Scroll Spy: track chapter sections corresponding to visible nav links

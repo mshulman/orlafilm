@@ -267,8 +267,20 @@ button.btn-primary:hover,
   letter-spacing: 2px;
   color: var(--text-primary);
   text-transform: uppercase;
-  transition: var(--transition-fast);
   line-height: 1.1;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: max-height 0.35s ease, opacity 0.35s ease, transform 0.35s ease, color 0.2s ease;
+}
+
+.header.past-hero .logo {
+  max-height: 2.2rem;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .logo:hover {
@@ -277,10 +289,10 @@ button.btn-primary:hover,
 
 .header-subtitle {
   font-family: var(--font-heading);
-  font-size: 0.68rem;
-  letter-spacing: 1.5px;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   line-height: 1.2;
 }
 
